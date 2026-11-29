@@ -147,6 +147,7 @@ bool drawLocation(std::uint32_t value) {
 Registers& registersFor(QueueState& queue, std::uint32_t opcode) {
     if (opcode == 0x69 || opcode == 0x9f) return queue.context;
     if (opcode == 0x76 || opcode == 0x63) return queue.shader;
+    if (opcode == 0x68) return queue.config;
     return queue.userConfig;
 }
 
